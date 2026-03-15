@@ -1,0 +1,792 @@
+/* LeetCode Multi-Tab Extension - Styles */
+/* Modern design matching LeetCode's flexlayout tab system */
+
+/* Main container */
+#leetcode-multitab-container {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  margin-bottom: 16px;
+  background: var(--bg-primary, #ffffff);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Header */
+.multitab-header {
+  background: var(--bg-secondary, #f8f9fa);
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+/* Tab bar */
+.multitab-tabbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 12px;
+}
+
+/* Tabs container */
+.multitab-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb, #cbd5e0) transparent;
+  padding: 4px 0;
+}
+
+.multitab-tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.multitab-tabs::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #cbd5e0);
+  border-radius: 2px;
+}
+
+.multitab-tabs::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Individual tab - LeetCode flexlayout style */
+.multitab-tab {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s ease;
+  padding: 0;
+  margin: 0;
+}
+
+.multitab-tab:hover {
+  background: var(--tab-hover-bg, rgba(0, 0, 0, 0.04));
+}
+
+.multitab-tab.multitab-tab--selected {
+  background: var(--tab-active-bg, #ffffff);
+  border-bottom-color: var(--tab-active-border, #10b981);
+}
+
+.multitab-tab-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  min-width: 0;
+}
+
+.multitab-tab-icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--icon-color, #10b981);
+  transition: color 0.15s ease;
+}
+
+.multitab-tab:not(.multitab-tab--selected) .multitab-tab-icon {
+  color: var(--icon-color-inactive, #6b7280);
+}
+
+.multitab-tab-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary, #111827);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+  line-height: 1.4;
+}
+
+.multitab-tab:not(.multitab-tab--selected) .multitab-tab-name {
+  font-weight: 400;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* Tab actions (rename and close buttons) */
+.multitab-tab-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+}
+
+.multitab-tab-rename,
+.multitab-tab-close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 0;
+  opacity: 0;
+  transition: all 0.15s ease;
+}
+
+.multitab-tab-rename svg,
+.multitab-tab-close svg {
+  width: 12px;
+  height: 12px;
+}
+
+.multitab-tab:hover .multitab-tab-rename,
+.multitab-tab:hover .multitab-tab-close {
+  opacity: 1;
+}
+
+.multitab-tab-rename:hover {
+  background: var(--btn-hover-bg, rgba(0, 0, 0, 0.08));
+  color: var(--icon-color, #10b981);
+}
+
+.multitab-tab-close:hover {
+  background: var(--close-hover-bg, rgba(239, 68, 68, 0.1));
+  color: var(--close-hover-color, #ef4444);
+}
+
+/* Controls */
+.multitab-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 4px 0;
+}
+
+.multitab-btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.multitab-btn-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.multitab-btn-icon:hover {
+  background: var(--btn-hover-bg, rgba(0, 0, 0, 0.06));
+  color: var(--text-primary, #111827);
+}
+
+.multitab-btn-icon:active {
+  transform: scale(0.95);
+}
+
+.multitab-btn-small {
+  padding: 4px 8px;
+  font-size: 14px;
+  min-width: 28px;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.multitab-btn-small:hover {
+  background: var(--btn-hover-bg, rgba(0, 0, 0, 0.06));
+  color: var(--text-primary, #111827);
+}
+
+/* Active state for notes toggle button */
+.multitab-btn-icon.active {
+  background: var(--btn-hover-bg, rgba(0, 0, 0, 0.06));
+  color: var(--icon-color, #10b981);
+}
+
+/* Notes panel - expandable */
+.multitab-notes-panel {
+  padding: 16px;
+  background: var(--bg-primary, #ffffff);
+  border-top: 1px solid var(--border-color, #e5e7eb);
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 300px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+
+.multitab-notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.multitab-notes-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+}
+
+.multitab-notes-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--icon-color, #10b981);
+  flex-shrink: 0;
+}
+
+.multitab-notes-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.multitab-notes-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.multitab-notes-close:hover {
+  background: var(--btn-hover-bg, rgba(0, 0, 0, 0.06));
+  color: var(--text-primary, #111827);
+}
+
+.multitab-notes {
+  width: 100%;
+  min-height: 120px;
+  max-height: 300px;
+  padding: 12px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 6px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-primary, #111827);
+  background: var(--input-bg, #ffffff);
+  resize: vertical;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.multitab-notes:focus {
+  border-color: var(--focus-border, #10b981);
+  box-shadow: 0 0 0 3px var(--focus-shadow, rgba(16, 185, 129, 0.1));
+}
+
+.multitab-notes::placeholder {
+  color: var(--text-placeholder, #9ca3af);
+}
+
+/* Save indicator */
+.multitab-save-indicator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  background: var(--success-bg, #10b981);
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.multitab-save-indicator.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+  #leetcode-multitab-container,
+  .multitab-notes-panel,
+  .multitab-modal-content,
+  .multitab-notification {
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #2a2a2a;
+    --border-color: #3a3a3a;
+    --text-primary: #e5e7eb;
+    --text-secondary: #9ca3af;
+    --text-placeholder: #6b7280;
+    --tab-hover-bg: rgba(255, 255, 255, 0.05);
+    --tab-active-bg: #1e1e1e;
+    --tab-active-border: #10b981;
+    --btn-hover-bg: rgba(255, 255, 255, 0.08);
+    --input-bg: #1e1e1e;
+    --focus-border: #10b981;
+    --focus-shadow: rgba(16, 185, 129, 0.2);
+    --success-bg: #10b981;
+    --scrollbar-thumb: #525252;
+    --icon-color: #10b981;
+    --icon-color-inactive: #6b7280;
+    --close-hover-bg: rgba(239, 68, 68, 0.15);
+    --close-hover-color: #f87171;
+  }
+}
+
+/* LeetCode dark theme class support */
+body[data-theme="dark"] #leetcode-multitab-container,
+body.dark #leetcode-multitab-container,
+html.dark #leetcode-multitab-container,
+body[data-theme="dark"] .multitab-notes-panel,
+body.dark .multitab-notes-panel,
+html.dark .multitab-notes-panel,
+body[data-theme="dark"] .multitab-modal-content,
+body.dark .multitab-modal-content,
+html.dark .multitab-modal-content,
+body[data-theme="dark"] .multitab-notification,
+body.dark .multitab-notification,
+html.dark .multitab-notification {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #2a2a2a;
+  --border-color: #3a3a3a;
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --text-placeholder: #6b7280;
+  --tab-hover-bg: rgba(255, 255, 255, 0.05);
+  --tab-active-bg: #1e1e1e;
+  --tab-active-border: #10b981;
+  --btn-hover-bg: rgba(255, 255, 255, 0.08);
+  --input-bg: #1e1e1e;
+  --focus-border: #10b981;
+  --focus-shadow: rgba(16, 185, 129, 0.2);
+  --success-bg: #10b981;
+  --scrollbar-thumb: #525252;
+  --icon-color: #10b981;
+  --icon-color-inactive: #6b7280;
+  --close-hover-bg: rgba(239, 68, 68, 0.15);
+  --close-hover-color: #f87171;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .multitab-tabbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .multitab-tabs {
+    width: 100%;
+    order: 2;
+  }
+
+  .multitab-controls {
+    width: 100%;
+    order: 1;
+    justify-content: flex-end;
+  }
+
+  .multitab-tab-name {
+    max-width: 100px;
+  }
+}
+
+/* Animation for smooth transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#leetcode-multitab-container {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Accessibility improvements */
+.multitab-tab:focus,
+.multitab-btn-icon:focus,
+.multitab-btn-small:focus {
+  outline: 2px solid var(--focus-border, #10b981);
+  outline-offset: 2px;
+}
+
+/* Ensure proper z-index layering */
+#leetcode-multitab-container {
+  position: relative;
+  z-index: 100;
+}
+
+/* Handle long tab names gracefully */
+.multitab-tab {
+  max-width: 200px;
+}
+
+/* Smooth scrolling for tabs */
+.multitab-tabs {
+  scroll-behavior: smooth;
+}
+
+/* Loading state (if needed) */
+.multitab-loading {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border-color, #e5e7eb);
+  border-top-color: var(--text-primary, #111827);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Tooltip styles (optional enhancement) */
+.multitab-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  background: var(--tooltip-bg, #1f2937);
+  color: #ffffff;
+  font-size: 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  margin-bottom: 6px;
+}
+
+.multitab-btn:hover .multitab-tooltip {
+  opacity: 1;
+}
+
+/* Override any conflicting LeetCode styles */
+#leetcode-multitab-container * {
+  box-sizing: border-box;
+}
+
+/* Ensure buttons don't get LeetCode's global button styles */
+#leetcode-multitab-container button {
+  font-family: inherit;
+}
+
+/* ============================================ */
+/* CUSTOM MODAL DIALOG STYLES */
+/* ============================================ */
+
+/* Modal backdrop */
+.multitab-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  animation: fadeInBackdrop 0.2s ease;
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Modal container */
+.multitab-modal {
+  animation: slideInModal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInModal {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Modal content */
+.multitab-modal-content {
+  background: var(--bg-primary, #ffffff);
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 400px;
+  max-width: 500px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+              0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+/* Override any potential LeetCode styles */
+.multitab-modal-content * {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif !important;
+}
+
+/* Modal title */
+.multitab-modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+  margin-bottom: 16px;
+}
+
+/* Ensure title is visible in dark mode */
+@media (prefers-color-scheme: dark) {
+  .multitab-modal-title {
+    color: #e5e7eb;
+  }
+}
+
+body[data-theme="dark"] .multitab-modal-title,
+body.dark .multitab-modal-title,
+html.dark .multitab-modal-title {
+  color: #e5e7eb;
+}
+
+/* Modal message (for confirm dialogs) */
+.multitab-modal-message {
+  color: var(--text-secondary, #6b7280);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  min-height: 20px;
+}
+
+/* Ensure message is visible in both themes */
+@media (prefers-color-scheme: dark) {
+  .multitab-modal-message {
+    color: #9ca3af;
+  }
+}
+
+body[data-theme="dark"] .multitab-modal-message,
+body.dark .multitab-modal-message,
+html.dark .multitab-modal-message {
+  color: #9ca3af;
+}
+
+/* Modal input */
+.multitab-modal-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 6px;
+  background: var(--input-bg, #ffffff);
+  color: var(--text-primary, #111827);
+  margin-bottom: 20px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.multitab-modal-input:focus {
+  outline: none;
+  border-color: var(--focus-border, #10b981);
+  box-shadow: 0 0 0 3px var(--focus-shadow, rgba(16, 185, 129, 0.1));
+}
+
+/* Modal actions */
+.multitab-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+/* Modal buttons */
+.multitab-modal-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.multitab-modal-btn-cancel {
+  background: var(--bg-secondary, #f3f4f6);
+  color: var(--text-primary, #111827);
+  min-width: 80px;
+}
+
+.multitab-modal-btn-cancel:hover {
+  background: var(--tab-hover-bg, #e5e7eb);
+}
+
+/* Ensure cancel button is visible in dark mode */
+@media (prefers-color-scheme: dark) {
+  .multitab-modal-btn-cancel {
+    background: #374151;
+    color: #e5e7eb;
+  }
+  
+  .multitab-modal-btn-cancel:hover {
+    background: #4b5563;
+  }
+}
+
+body[data-theme="dark"] .multitab-modal-btn-cancel,
+body.dark .multitab-modal-btn-cancel,
+html.dark .multitab-modal-btn-cancel {
+  background: #374151;
+  color: #e5e7eb;
+}
+
+body[data-theme="dark"] .multitab-modal-btn-cancel:hover,
+body.dark .multitab-modal-btn-cancel:hover,
+html.dark .multitab-modal-btn-cancel:hover {
+  background: #4b5563;
+}
+
+.multitab-modal-btn-ok {
+  background: var(--icon-color, #10b981);
+  color: #ffffff;
+  min-width: 80px;
+}
+
+.multitab-modal-btn-ok:hover {
+  background: #059669;
+}
+
+.multitab-modal-btn:focus {
+  outline: 2px solid var(--focus-border, #10b981);
+  outline-offset: 2px;
+}
+
+/* ============================================ */
+/* NOTIFICATION TOAST STYLES */
+/* ============================================ */
+
+.multitab-notification {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  padding: 12px 20px;
+  background: var(--bg-primary, #ffffff);
+  color: var(--text-primary, #111827);
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 
+              0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 999999;
+  border-left: 4px solid var(--icon-color, #10b981);
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 400px;
+  pointer-events: none;
+}
+
+.multitab-notification-show {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* Notification types */
+.multitab-notification-success {
+  border-left-color: #10b981;
+  background: var(--bg-primary, #ffffff);
+}
+
+.multitab-notification-error {
+  border-left-color: #ef4444;
+  background: var(--bg-primary, #ffffff);
+}
+
+.multitab-notification-info {
+  border-left-color: #3b82f6;
+  background: var(--bg-primary, #ffffff);
+}
+
+/* Dark mode adjustments for modals */
+@media (prefers-color-scheme: dark) {
+  .multitab-modal-content {
+    background: #1e1e1e;
+    border-color: #3a3a3a;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 
+                0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  }
+
+  .multitab-notification {
+    background: #1e1e1e;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 
+                0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  }
+}
+
+[data-theme="dark"] .multitab-modal-content,
+body.dark .multitab-modal-content,
+html.dark .multitab-modal-content {
+  background: #1e1e1e;
+  border-color: #3a3a3a;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 
+              0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .multitab-notification,
+body.dark .multitab-notification,
+html.dark .multitab-notification {
+  background: #1e1e1e;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 
+              0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
