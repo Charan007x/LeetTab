@@ -1,4 +1,4 @@
-# � LeetTab: Multi-Tab Editor for LeetCode
+# LeetTab: Multi-Tab Editor for LeetCode
 
 **Stop commenting out your code. Stop losing your train of thought.**
 
